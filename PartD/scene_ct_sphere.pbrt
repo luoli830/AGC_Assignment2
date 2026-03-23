@@ -1,0 +1,39 @@
+# Camera: Positioned to see the whole surface from an angle
+#LookAt -2 -2 2   # Eye (x, y, z)
+#       0 0 0      # LookAt Point
+#       0 0 1      # Up Vector
+LookAt 0 0 5   # Eye (x, y, z)
+       0 0 0      # LookAt Point
+       0 1 0      # Up Vector
+Camera "perspective" "float fov" [30]
+
+# High Sample Count: Required to resolve the microfacet detail
+Sampler "halton" "integer pixelsamples" [64]
+Integrator "path"
+Film "image" "string filename" "cookterrance_complex_sphere_specular.png"
+     "integer xresolution" [800] "integer yresolution" [800]
+
+WorldBegin
+
+    # Directional Light: Simulates a distant sun
+    LightSource "distant" "point from" [5 2 5] "point to" [0 0 0] 
+    #LightSource "distant" "point from" [20 20 20] "point to" [0 0 0] 
+                "rgb L" [10 10 10]
+
+    # 1. Define the Cook-Torrance Material
+    # m = roughness (0.01 is shiny, 0.3 is rough)
+    # R0 = Fresnel reflectance (0.04 for plastic, 0.9 for metal)
+    # Material "cooktorrance" 
+    #    "rgb R" [0.8 0.5 0.5] 
+    #    "float m" [0.3] 
+    #    "float R0" [0.9]
+    # complex refractive indices for schilick's approximation
+    Material "cooktorrance" 
+        "float m" [0.15] 
+        "rgb n" [0.17 0.35 1.5] 
+        "rgb k" [3.1 2.7 1.9]
+
+    # Sphere geometry
+    Shape "sphere" "float radius" [1.0]
+    
+WorldEnd

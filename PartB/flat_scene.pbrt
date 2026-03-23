@@ -1,0 +1,46 @@
+# Camera: Positioned to see the whole surface from an angle
+#LookAt -20 -20 20   # Eye (x, y, z)
+#       0 0 0      # LookAt Point
+#       0 0 1      # Up Vector
+LookAt 0 20 20   # Eye (x, y, z)
+       0 0 0      # LookAt Point
+       1 1 1      # Up Vector
+Camera "perspective" "float fov" [30]
+
+# High Sample Count: Required to resolve the microfacet detail
+Sampler "halton" "integer pixelsamples" [32]
+Integrator "path"
+Film "image" "string filename" "flat_specular2.png"
+     "integer xresolution" [800] "integer yresolution" [800]
+
+WorldBegin
+
+    # Directional Light: Simulates a distant sun
+    LightSource "distant" "point from" [50 20 50] "point to" [0 0 0] 
+    #LightSource "distant" "point from" [20 20 20] "point to" [0 0 0] 
+                "rgb L" [20 20 20]
+    
+    # FLAT SURFACE SCENE (Z=0 Mesh)
+    # Material parameters derived from the statistics of the rough mesh
+
+    Material "plastic" 
+        "color Kd" [0.4 0.3 0.1]
+        "color Ks" [0.7 0.7 0.7]
+        
+        # 1. Use your calculated Alpha here
+        "float roughness" [0.]
+        
+        # 2. IMPORTANT: Tells PBRT to use the raw alpha, not a 0-1 remapping
+        "bool remaproughness" "false" 
+        
+        # 3. Use the requested Beckmann distribution. - default
+        #"string distribution" "beckmann"
+
+    AttributeBegin
+        # This is the perfectly flat mesh you generated with roughness 0.0
+        Include "flat_surface.pbrt"
+    AttributeEnd
+
+WorldEnd
+
+

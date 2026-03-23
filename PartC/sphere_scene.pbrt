@@ -1,0 +1,36 @@
+
+# Camera: Positioned to see the whole surface from an angle
+LookAt 0 5 5   # Eye (x, y, z)
+       0 0 0      # LookAt Point
+       1 1 1      # Up Vector
+Camera "perspective" "float fov" [30]
+
+# High Sample Count: Required to resolve the microfacet detail
+Sampler "halton" "integer pixelsamples" [400]
+Integrator "path"
+#Film "image" "string filename" "sphere_diffuse.png"
+Film "image" "string filename" "sphere_diffuse_flat.png"
+     "integer xresolution" [400] "integer yresolution" [400]
+
+WorldBegin
+
+    # Directional Light: Simulates a distant sun
+    LightSource "distant" "point from" [5 5 5] "point to" [0 0 0] 
+                "rgb L" [10 10 10]
+    
+    # OREN-NAYAR MATERIAL
+    # sigma: The standard deviation of the microfacet orientation (in degrees)
+    # This is the parameter you estimate from your C++ mesh statistics.
+    Material "matte"
+        "color Kd" [0.8 0.6 0.2]
+        "float sigma" [0.2]  # Example estimated value (degrees)
+    
+    AttributeBegin
+        # This is the perfectly flat mesh you generated with roughness 0.0
+        # Include "rough_sphere.pbrt"
+        Include "flat_sphere.pbrt"
+    AttributeEnd
+
+WorldEnd
+
+
